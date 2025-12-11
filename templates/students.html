@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>EduPage — Список студентов</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        body{font-family:Arial, sans-serif;margin:24px}
+        table{border-collapse:collapse;width:100%}
+        th,td{border:1px solid #ddd;padding:8px;text-align:left}
+        th{background:#f4f4f4}
+        button{padding:6px 10px;margin-right:6px}
+        .present{background:#d4edda}
+        .absent{background:#f8d7da}
+    </style>
+</head>
+<body>
+<h1>Список студентов — {{ today }}</h1>
+<p><a href="{% url 'class:courses_list' %}">Посмотреть курсы</a></p>
+<table>
+    <thead>
+        <tr>
+            <th>Имя</th>
+            <th>Возраст</th>
+            <th>Класс</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in students_data %}
+        <tr data-student-id="{{ item.student.id }}">
+            <td>{{ item.student.name }}</td>
+            <td>{{ item.student.age }}</td>
+            <td>{{ item.student.grade }}</td>
+            <td>
+                <span class="status">{% if item.present == True %}Пришел{% elif item.present == False %}Не пришел{% else %}Не отмечен{% endif %}</span>
+                <button class="btn-present">Пришел</button>
+                <button class="btn-absent">Не пришел</button>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">Нет студентов.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function updateRow(row, present){
+    const status = row.querySelector('.status');
+    if(present === true){
+        status.textContent = 'Пришел';
+        row.classList.add('present');
+        row.classList.remove('absent');
+    } else if(present === false){
+        status.textContent = 'Не пришел';
+        row.classList.add('absent');
+        row.classList.remove('present');
+    } else {
+        status.textContent = 'Не отмечен';
+        row.classList.remove('absent');
+        row.classList.remove('present');
+    }
+}
+
+const csrftoken = getCookie('csrftoken');
+
+document.querySelectorAll('tr[data-student-id]').forEach(row => {
+    const id = row.dataset.studentId;
+    row.querySelector('.btn-present').addEventListener('click', () => {
+        fetch('{% url "class:mark_attendance" %}', {
+            method: 'POST',
+            headers: {'X-CSRFToken': csrftoken},
+            body: new URLSearchParams({student_id: id, present: 'true'})
+        }).then(r => r.json()).then(data => {
+            if(data.ok) updateRow(row, true);
+        });
+    });
+    row.querySelector('.btn-absent').addEventListener('click', () => {
+        fetch('{% url "class:mark_attendance" %}', {
+            method: 'POST',
+            headers: {'X-CSRFToken': csrftoken},
+            body: new URLSearchParams({student_id: id, present: 'false'})
+        }).then(r => r.json()).then(data => {
+            if(data.ok) updateRow(row, false);
+        });
+    });
+});
+</script>
+</body>
+</html>

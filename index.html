@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электронный журнал 8 А класса </title>
+    <link rel="stylesheet" href="style.css">
+    <img src="" alt=""
+</head>
+<body>
+    <header>
+        <h1>Электронный журнал</h1>
+        <h2>Предмет: Информатика</h2>
+        <div id="date-time">
+            <p id="current-date"></p>
+            <p id="current-time"></p>
+        </div>
+    </header>
+
+    <main>
+        <section class="attendance">
+            <h2>Явка учеников</h2>
+            
+            <div id="add-student">
+                <input type="text" id="student-name" placeholder="Имя ученика" />
+                <button id="add-student-btn">Добавить ученика</button>
+            </div>
+
+            <button id="sort-students-btn">Сортировать по алфавиту</button>
+
+            <table id="attendance-table">
+                <thead>
+                    <tr>
+                        <th>Имя ученика</th>
+                        <th>Явка</th>
+                        <th>Удалить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Алиматова Жумагул </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Алмазбеков Ариет </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Алмаматова Айсезим </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Анарбаев Айдар </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Асилбеков Баяман </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Байышова Саяна </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Жоощбаев Ариет </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Жээнбеков Адемир  </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Залкарбеков Кутман </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Ибрагимова Айбийке </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Исамидинова Асема </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Исламова Расмина </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Исматиллаева Мадина </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Кабылова Раяна </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Капаров Улар </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Каримжанов Исмадияр</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Латыпжанов Курманбек </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Мамаева Алиса </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Мамбетов Дастан </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Матиканов Акылбек</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Матраимова Акбермет </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Мырзамамитов Нурдоолот </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Нурмаматов Искендер </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Нурмаметова Сезимай </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Сайдумарова Эльзана</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Сатвалдиева Мухлиса </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Султанова Малика </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Токтомушева Сымбат </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Топчубеков Мавлян</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Тороева Милана </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Турдубаева Маржана </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Турумбеков Элхан </td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Тынычбекова Айбийке</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Убраимова Бермет</td>
+                        <td><input type="checkbox" class="attendance-checkbox"></td>
+                        <td><button class="remove-btn">Удалить</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button id="calculate-attendance">Посчитать явку</button>
+            <p id="attendance-summary"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025:Электронный журнал "Жетиген"</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
